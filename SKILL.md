@@ -23,7 +23,7 @@ All paths are relative to this skill's folder. If you run from somewhere else, u
 python3 scripts/cite.py --draft .citation/draft.txt --sources .citation/sources
 ```
 
-It splits the draft into numbered sentences (`¶3 s2` = paragraph 3, sentence 2; titles and headings don't count), finds every citation (APA, MLA, Chicago-style author-date, `[3]`, `^3`, "Reyes (2021) found", and "They also found..." right after a cited sentence), and matches each to the reference list and to a source file. For every cited sentence it pulls the top passages from the source **verbatim** with a match score, checks every number in the claim against the source, flags strong words ("proves", "always", "causes") cited to a passage that hedges ("associated with", "in this sample"), checks quoted words against the source, notices when a source says it did *not* measure something, and notices when another provided source fits the claim better. Sentences with statistics or "studies show" and no citation get "needs citation". Everything lands in `.citation/map.json` with a preliminary label per claim.
+It splits the draft into numbered sentences (`¶3 s2` = paragraph 3, sentence 2; titles and headings don't count), finds every citation (APA, MLA, Chicago-style author-date, `[3]`, `^3`, "Reyes (2021) found", and "They also found..." right after a cited sentence), and matches each to the reference list and to a source file. For every cited sentence it pulls the top passages from the source **verbatim** with a match score, checks every number in the claim against the source, flags strong words ("proves", "always", "causes") cited to a passage that hedges ("associated with", "in this sample"), checks quoted words against the source, notices when a source says it did *not* measure something, and notices when another provided source fits the claim better. Sentences with statistics or "studies show" and no citation get "needs citation". Everything lands in `.citation/map.json` with a preliminary label per claim, and a spreadsheet copy in `.citation/source_map.csv`.
 
 **Use its numbers and its passages. Don't match claims to sources from memory, and don't count claims in your head.**
 
@@ -67,6 +67,8 @@ Entries never cited, citations missing from the list, and anything that doesn't 
 
 #### ❓ Can't check
 Each cited work you weren't given, with the sentences that cite it, and "send me the text and I'll check it." Also note sources that were only short excerpts. Leave this section out if there's nothing.
+
+Last line of the reply: "📎 Saved: `.citation/source_map.csv`, a spreadsheet of every claim: cited source, verdict, the source passage and a suggested fix." (Only if the script ran. It holds the script's preliminary verdicts; if you changed a label, say so in the same line.)
 
 If a shell is available, check the reply before showing it:
 

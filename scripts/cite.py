@@ -2,7 +2,7 @@
 """Map every claim in a draft to the sources it cites: supported, weak, overstated, number mismatch, and the rest.
 
 Usage:
-  python3 scripts/cite.py --draft draft.txt --sources sources/          # writes .citation/map.json, prints a digest
+  python3 scripts/cite.py --draft draft.txt --sources sources/          # writes .citation/map.json + source_map.csv, prints a digest
   python3 scripts/cite.py --draft draft.txt --source "Ramos 2021=ramos.txt" --source 3=third.txt
   python3 scripts/cite.py --demo [essay|lab|mla]
 
@@ -14,6 +14,7 @@ the draft is parsed too. Sources are plain-text files (paste a PDF's text into a
 Nothing here reads a source it wasn't given: a citation with no source file is "can't check".
 """
 import argparse
+import csv
 import json
 import re
 import sys
@@ -805,6 +806,71 @@ def digest(d):
     return "\n".join(L)
 
 
+# ---------- keepable export ----------
+
+SOURCE_MAP_FIELDS = ["claim_id", "location", "claim", "cited_source", "verdict", "match_score", "passage_source",
+                     "source_passage", "suggested_fix"]
+NO_PASSAGE = {"unsupported", "needs citation", "can't check"}
+
+
+def suggested_fix(cl, labels):
+    v = cl["label"]
+    who = ", ".join(dict.fromkeys(c["label"] for c in cl.get("citations", []))) or "a source"
+    if v == "supported":
+        return "No fix needed."
+    if v == "weak":
+        return "The passage only partly says this: cite a closer passage or narrow the claim to what it says."
+    if v == "overstated":
+        strong = [w for w in cl.get("strong_words", []) if w] or ["the strong wording"]
+        hedge = ", ".join(cl.get("hedges_in_source", [])[:3])
+        return f"Soften '{strong[0]}': the source hedges ({hedge})." if hedge else f"Soften '{strong[0]}' to match the source."
+    if v == "number mismatch":
+        src_nums = ", ".join(cl.get("source_numbers_in_best_passage") or []) or "none"
+        return f"Check the number: {', '.join(cl.get('numbers_missing', []))} isn't in {who}. Numbers in the closest passage: {src_nums}."
+    if v == "misquote":
+        return "Copy the quote word for word from the source, or paraphrase it without quote marks."
+    if v == "wrong source":
+        b = cl.get("better_source")
+        return f"Cite {b['label']} for this instead, or cut the claim." if b else "Swap to a source that says this, or cut the claim."
+    if v == "unsupported":
+        why = next((f for f in cl.get("flags", []) if f.startswith("source says")), None)
+        return (f"{who} doesn't back this ({why}): swap to a provided source that does, or cut the claim." if why
+                else f"{who} doesn't say this: swap to a provided source that does, or cut the claim.")
+    if v == "needs citation":
+        return "Find a source for this, or cut it."
+    if v == "can't check":
+        missing = [c["label"] for c in cl.get("citations", []) if not c.get("source")] or [who]
+        return "Send the text of " + ", ".join(dict.fromkeys(missing)) + " so it can be checked."
+    return ""
+
+
+def source_map_rows(d):
+    labels = {s["id"]: s["label"] for s in d["sources"]}
+    rows = []
+    for cl in d["claims"]:
+        v = cl["label"]
+        passage, psrc = "", ""
+        if v == "wrong source" and cl.get("better_source"):
+            psrc, passage = cl["better_source"]["label"], cl["better_source"]["passage"]["text"]
+        elif cl.get("passages") and (v not in NO_PASSAGE or (v == "unsupported" and cl.get("best_score", 0) >= WEAK_AT)):
+            # an unsupported claim keeps its passage only when the passage is on topic (e.g. "did not measure ...")
+            psrc, passage = labels.get(cl["passages"][0]["source"], ""), cl["passages"][0]["text"]
+        rows.append({"claim_id": cl["id"], "location": cl["loc"], "claim": cl["claim"],
+                     "cited_source": "; ".join(dict.fromkeys(c["label"] for c in cl.get("citations", []))) or "no citation",
+                     "verdict": v, "match_score": cl.get("best_score", ""), "passage_source": psrc,
+                     "source_passage": passage, "suggested_fix": suggested_fix(cl, labels)})
+    return rows
+
+
+def write_source_map(d, path):
+    rows = source_map_rows(d)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=SOURCE_MAP_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 DEMOS = {"essay": ("sleep-essay.txt", "sources"), "lab": ("lab-report.txt", "lab-sources"), "mla": ("mla-paragraph.txt", "sources")}
 
 
@@ -854,8 +920,11 @@ def main(argv=None):
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+    sm = out.parent / "source_map.csv"
+    write_source_map(d, sm)
     print(digest(d))
     print(f"Saved {out}")
+    print(f"Export: {sm} (claim, cited source, verdict, source passage, suggested fix)")
     return 0
 
 

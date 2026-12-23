@@ -54,6 +54,7 @@ here's my paper and my three sources, can you check my citations before I submit
 - **🎫 Tickets:** each problem with its fix: find a source, fix the number, swap the source, or soften the wording (a short `Try:` suggestion for that one sentence, never a rewrite).
 - **📚 Reference list check:** entries you never cite, and citations missing from the list.
 - **❓ Can't check:** works you cited but didn't send. No source text, no verdict.
+- **📎 A source map you keep:** `.citation/source_map.csv`, one row per claim (claim, cited source, verdict, the matching source passage, a suggested fix). Opens in Excel, Numbers or Google Sheets.
 
 ## Examples
 
@@ -80,7 +81,7 @@ python3 scripts/check_citation.py reply.md --map .citation/map.json
 ```
 SKILL.md                    the skill (instructions Claude follows)
 scripts/cite.py             splits sentences, finds citations, parses the reference list, matches claims to source passages,
-                            checks numbers, hedges, quotes, and writes .citation/map.json
+                            checks numbers, hedges, quotes, and writes .citation/map.json + source_map.csv
 scripts/check_citation.py   checks a reply against the map before it's sent
 references/language.json    strong words, hedge words, "did not measure" phrases, "studies show" cues
 references/integrity.md     where the line is between checking citations and doing the work

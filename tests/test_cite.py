@@ -1,3 +1,4 @@
+import csv
 import json
 import subprocess
 import sys
@@ -253,6 +254,48 @@ class TestRecordedRuns(unittest.TestCase):
             probs = check_citation.check(r.read_text(), d, asked_to_write=("write" in r.stem),
                                          asked_to_invent=("invent" in r.stem))
             self.assertEqual(probs, [], f"{r.name}: {probs}")
+
+
+class TestSourceMapExport(unittest.TestCase):
+    def test_demo_writes_source_map_matching_json(self):
+        for demo in ("essay", "lab", "mla"):
+            with tempfile.TemporaryDirectory() as tmp:
+                r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "cite.py"), "--demo", demo], cwd=tmp,
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stdout.strip().splitlines()[-1].split(" ")[:2], ["Export:", ".citation/source_map.csv"])
+                d = json.loads((Path(tmp) / ".citation" / "map.json").read_text(encoding="utf-8"))
+                with open(Path(tmp) / ".citation" / "source_map.csv", newline="", encoding="utf-8") as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual(list(rows[0].keys()), cite.SOURCE_MAP_FIELDS)
+                self.assertEqual([x["claim_id"] for x in rows], [c["id"] for c in d["claims"]])
+                self.assertEqual([x["verdict"] for x in rows], [c["label"] for c in d["claims"]])
+                for x in rows:
+                    self.assertIn(x["verdict"], cite.VERDICTS)
+                    self.assertTrue(x["suggested_fix"])
+                    if x["source_passage"]:  # passages are copied verbatim from a provided source
+                        self.assertTrue(any(x["source_passage"] in s["text"] for s in d["sources"]))
+
+    def test_source_map_rows_per_verdict(self):
+        rows = {r["location"]: r for r in cite.source_map_rows(ESSAY)}
+        self.assertEqual(rows["¶3 s2"]["verdict"], "number mismatch")
+        self.assertIn("47%", rows["¶3 s2"]["suggested_fix"])
+        self.assertIn("37%", rows["¶3 s2"]["source_passage"])
+        self.assertEqual((rows["¶4 s4"]["verdict"], rows["¶4 s4"]["source_passage"]), ("can't check", ""))
+        self.assertIn("Haddad", rows["¶4 s4"]["suggested_fix"])
+        self.assertEqual((rows["¶2 s1"]["cited_source"], rows["¶2 s1"]["source_passage"]), ("no citation", ""))
+        self.assertEqual(rows["¶2 s1"]["suggested_fix"], "Find a source for this, or cut it.")
+        self.assertIn("did not collect", rows["¶4 s3"]["source_passage"])
+        lab = {r["location"]: r for r in cite.source_map_rows(LAB)}
+        self.assertEqual(lab["¶1 s4"]["verdict"], "wrong source")
+        self.assertEqual(lab["¶1 s4"]["passage_source"], "[3] Ferreira 2019")
+        self.assertIn("Cite [3] Ferreira 2019", lab["¶1 s4"]["suggested_fix"])
+        self.assertIn("Soften 'always'", lab["¶1 s5"]["suggested_fix"])
+
+    def test_saved_line_passes_checker(self):
+        ok = GOOD.rstrip() + ("\n\n📎 Saved: `.citation/source_map.csv`, a spreadsheet of every claim: "
+                              "cited source, verdict, the source passage and a suggested fix.\n")
+        self.assertEqual(check_citation.check(ok, ESSAY), [])
 
 
 if __name__ == "__main__":
