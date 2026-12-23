@@ -1,0 +1,8 @@
+Lab 4: Temperature and Catalase Activity (Background)
+
+Catalase breaks down hydrogen peroxide into water and oxygen. Catalase activity rose with temperature up to about 37 °C [1]. Previous work found a 2.5-fold increase in activity between 10 °C and 30 °C [1]. Above 60 °C, the enzyme lost over 90% of its activity within five minutes [2]. Enzymes always denature above 40 °C [3]. The optimum pH for catalase is around 7 [2].
+
+References
+[1] Vance, R. (2018). Catalase activity across temperatures in potato extract. Made-Up Journal of Kitchen Biochemistry, 2(1), 4-9.
+[2] Ito, M., & Park, J. (2020). How pH changes catalase activity. Imaginary Letters in Enzyme Studies, 5, 30-36.
+[3] Ferreira, A. (2019). Heat and plant enzymes. Fictional Plant Chemistry Notes, 9(2), 77-84.

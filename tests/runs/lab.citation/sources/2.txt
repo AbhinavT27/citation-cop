@@ -1,0 +1,4 @@
+Source: Ito, M., & Park, J. (2020). How pH changes catalase activity. Imaginary Letters in Enzyme Studies, 5, 30-36.
+[MADE-UP SOURCE FOR THE CITATION COP DEMO.]
+
+Catalase from three plant sources showed the highest activity at a pH around 7. Activity dropped by more than half at pH 4 and at pH 10. All trials were run at 25 °C.

@@ -1,0 +1,6 @@
+Source: Okafor, T., & Lindqvist, M. (2022). Sleep duration and grade point average in first-year university students. Journal of Imaginary Campus Health, 14(2), 33-47.
+[MADE-UP SOURCE FOR THE CITATION COP DEMO. The authors and the journal do not exist.]
+
+Abstract. We surveyed 412 first-year students at two public universities about their usual sleep on weeknights and matched their answers to registrar records of first-semester grade point average (GPA). Students who reported sleeping fewer than six hours a night had an average GPA 0.4 points lower than students who slept seven hours or more. The gap remained after adjusting for hours of part-time work and for high school GPA.
+
+Discussion. Shorter sleep was associated with lower GPA in this sample. Because the design is cross-sectional and sleep was self-reported, these results cannot establish that short sleep causes lower grades; students who struggle in class may also lose sleep from stress. Longer studies that track sleep with wearable devices are needed before schools treat sleep as a cause of academic outcomes.

@@ -1,0 +1,410 @@
+{
+ "style": "numbered",
+ "paragraphs": 1,
+ "sentences": 6,
+ "draft_text": "Lab 4: Temperature and Catalase Activity (Background)\n\nCatalase breaks down hydrogen peroxide into water and oxygen. Catalase activity rose with temperature up to about 37 °C [1]. Previous work found a 2.5-fold increase in activity between 10 °C and 30 °C [1]. Above 60 °C, the enzyme lost over 90% of its activity within five minutes [2]. Enzymes always denature above 40 °C [3]. The optimum pH for catalase is around 7 [2].",
+ "has_reference_list": true,
+ "reference_heading_found": true,
+ "references": [
+  {
+   "raw": "[1] Vance, R. (2018). Catalase activity across temperatures in potato extract. Made-Up Journal of Kitchen Biochemistry, 2(1), 4-9.",
+   "number": 1,
+   "authors": [
+    "Vance"
+   ],
+   "year": "2018",
+   "id": "R1",
+   "label": "[1] Vance 2018",
+   "cited": true,
+   "source": "S1"
+  },
+  {
+   "raw": "[2] Ito, M., & Park, J. (2020). How pH changes catalase activity. Imaginary Letters in Enzyme Studies, 5, 30-36.",
+   "number": 2,
+   "authors": [
+    "Ito",
+    "Park"
+   ],
+   "year": "2020",
+   "id": "R2",
+   "label": "[2] Ito & Park 2020",
+   "cited": true,
+   "source": "S2"
+  },
+  {
+   "raw": "[3] Ferreira, A. (2019). Heat and plant enzymes. Fictional Plant Chemistry Notes, 9(2), 77-84.",
+   "number": 3,
+   "authors": [
+    "Ferreira"
+   ],
+   "year": "2019",
+   "id": "R3",
+   "label": "[3] Ferreira 2019",
+   "cited": true,
+   "source": "S3"
+  }
+ ],
+ "sources": [
+  {
+   "file": "1.txt",
+   "authors": [
+    "Vance"
+   ],
+   "year": "2018",
+   "number": 1,
+   "text": "Source: Vance, R. (2018). Catalase activity across temperatures in potato extract. Made-Up Journal of Kitchen Biochemistry, 2(1), 4-9. [MADE-UP SOURCE FOR THE CITATION COP DEMO.]\n\nWe measured oxygen production from potato catalase at six temperatures. Activity roughly doubled between 10 °C and 30 °C and peaked near 37 °C. Above 50 °C, activity fell sharply.",
+   "words": 30,
+   "excerpt_only": true,
+   "numbers": [
+    6.0,
+    10.0,
+    30.0,
+    37.0,
+    50.0
+   ],
+   "id": "S1",
+   "label": "[1] Vance 2018"
+  },
+  {
+   "file": "2.txt",
+   "authors": [
+    "Ito",
+    "Park"
+   ],
+   "year": "2020",
+   "number": 2,
+   "text": "Source: Ito, M., & Park, J. (2020). How pH changes catalase activity. Imaginary Letters in Enzyme Studies, 5, 30-36. [MADE-UP SOURCE FOR THE CITATION COP DEMO.]\n\nCatalase from three plant sources showed the highest activity at a pH around 7. Activity dropped by more than half at pH 4 and at pH 10. All trials were run at 25 °C.",
+   "words": 34,
+   "excerpt_only": true,
+   "numbers": [
+    3.0,
+    4.0,
+    7.0,
+    10.0,
+    25.0,
+    50.0
+   ],
+   "id": "S2",
+   "label": "[2] Ito & Park 2020"
+  },
+  {
+   "file": "3.txt",
+   "authors": [
+    "Ferreira"
+   ],
+   "year": "2019",
+   "number": 3,
+   "text": "Source: Ferreira, A. (2019). Heat and plant enzymes. Fictional Plant Chemistry Notes, 9(2), 77-84. [MADE-UP SOURCE FOR THE CITATION COP DEMO.]\n\nSome plant enzymes can begin to denature above 40 °C, but the temperature varies widely between species. Above 60 °C, most plant catalase samples lost over 90% of their activity within five minutes.",
+   "words": 33,
+   "excerpt_only": true,
+   "numbers": [
+    5.0,
+    40.0,
+    60.0,
+    90.0
+   ],
+   "id": "S3",
+   "label": "[3] Ferreira 2019"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "loc": "¶1 s2",
+   "paragraph": 1,
+   "sentence": 2,
+   "text": "Catalase activity rose with temperature up to about 37 °C [1].",
+   "claim": "Catalase activity rose with temperature up to about 37 °C.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "[1]",
+     "style": "numbered",
+     "authors": [],
+     "year": null,
+     "page": null,
+     "number": 1,
+     "reference": "R1",
+     "source": "S1",
+     "label": "[1] Vance 2018"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [],
+   "passages": [
+    {
+     "source": "S1",
+     "text": "We measured oxygen production from potato catalase at six temperatures. Activity roughly doubled between 10 °C and 30 °C and peaked near 37 °C.",
+     "score": 0.72
+    },
+    {
+     "source": "S1",
+     "text": "Activity roughly doubled between 10 °C and 30 °C and peaked near 37 °C. Above 50 °C, activity fell sharply.",
+     "score": 0.32
+    }
+   ],
+   "numbers": [
+    "37"
+   ],
+   "best_score": 0.72,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [],
+   "quotes_not_in_source": [],
+   "label": "supported"
+  },
+  {
+   "id": "C2",
+   "loc": "¶1 s3",
+   "paragraph": 1,
+   "sentence": 3,
+   "text": "Previous work found a 2.5-fold increase in activity between 10 °C and 30 °C [1].",
+   "claim": "Previous work found a 2.5-fold increase in activity between 10 °C and 30 °C.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "[1]",
+     "style": "numbered",
+     "authors": [],
+     "year": null,
+     "page": null,
+     "number": 1,
+     "reference": "R1",
+     "source": "S1",
+     "label": "[1] Vance 2018"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [
+    "number not found in source: 2.5"
+   ],
+   "passages": [
+    {
+     "source": "S1",
+     "text": "Activity roughly doubled between 10 °C and 30 °C and peaked near 37 °C.",
+     "score": 0.47
+    },
+    {
+     "source": "S1",
+     "text": "Above 50 °C, activity fell sharply.",
+     "score": 0.12
+    }
+   ],
+   "numbers": [
+    "2.5",
+    "10",
+    "30"
+   ],
+   "best_score": 0.47,
+   "numbers_missing": [
+    "2.5"
+   ],
+   "source_numbers_in_best_passage": [
+    "10",
+    "30",
+    "37"
+   ],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [],
+   "quotes_not_in_source": [],
+   "label": "number mismatch"
+  },
+  {
+   "id": "C3",
+   "loc": "¶1 s4",
+   "paragraph": 1,
+   "sentence": 4,
+   "text": "Above 60 °C, the enzyme lost over 90% of its activity within five minutes [2].",
+   "claim": "Above 60 °C, the enzyme lost over 90% of its activity within five minutes.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "[2]",
+     "style": "numbered",
+     "authors": [],
+     "year": null,
+     "page": null,
+     "number": 2,
+     "reference": "R2",
+     "source": "S2",
+     "label": "[2] Ito & Park 2020"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [
+    "number not found in source: 60, 90%",
+    "matches [3] Ferreira 2019 better than the cited source"
+   ],
+   "passages": [
+    {
+     "source": "S2",
+     "text": "Activity dropped by more than half at pH 4 and at pH 10.",
+     "score": 0.14
+    },
+    {
+     "source": "S2",
+     "text": "Catalase from three plant sources showed the highest activity at a pH around 7.",
+     "score": 0.14
+    }
+   ],
+   "numbers": [
+    "60",
+    "90%"
+   ],
+   "best_score": 0.14,
+   "numbers_missing": [
+    "60",
+    "90%"
+   ],
+   "source_numbers_in_best_passage": [
+    "4",
+    "10"
+   ],
+   "better_source": {
+    "source": "S3",
+    "label": "[3] Ferreira 2019",
+    "passage": {
+     "source": "S3",
+     "text": "Above 60 °C, most plant catalase samples lost over 90% of their activity within five minutes.",
+     "score": 1.0
+    }
+   },
+   "strong_words": [],
+   "hedges_in_source": [],
+   "quotes_not_in_source": [],
+   "label": "wrong source"
+  },
+  {
+   "id": "C4",
+   "loc": "¶1 s5",
+   "paragraph": 1,
+   "sentence": 5,
+   "text": "Enzymes always denature above 40 °C [3].",
+   "claim": "Enzymes always denature above 40 °C.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "[3]",
+     "style": "numbered",
+     "authors": [],
+     "year": null,
+     "page": null,
+     "number": 3,
+     "reference": "R3",
+     "source": "S3",
+     "label": "[3] Ferreira 2019"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [
+    "claim says 'always' but the source hedges: some, varies, can begin"
+   ],
+   "passages": [
+    {
+     "source": "S3",
+     "text": "Some plant enzymes can begin to denature above 40 °C, but the temperature varies widely between species.",
+     "score": 0.85
+    },
+    {
+     "source": "S3",
+     "text": "Above 60 °C, most plant catalase samples lost over 90% of their activity within five minutes.",
+     "score": 0.0
+    }
+   ],
+   "numbers": [
+    "40"
+   ],
+   "best_score": 0.85,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [
+    "always"
+   ],
+   "hedges_in_source": [
+    "some",
+    "varies",
+    "can begin"
+   ],
+   "quotes_not_in_source": [],
+   "label": "overstated"
+  },
+  {
+   "id": "C5",
+   "loc": "¶1 s6",
+   "paragraph": 1,
+   "sentence": 6,
+   "text": "The optimum pH for catalase is around 7 [2].",
+   "claim": "The optimum pH for catalase is around 7.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "[2]",
+     "style": "numbered",
+     "authors": [],
+     "year": null,
+     "page": null,
+     "number": 2,
+     "reference": "R2",
+     "source": "S2",
+     "label": "[2] Ito & Park 2020"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [],
+   "passages": [
+    {
+     "source": "S2",
+     "text": "Catalase from three plant sources showed the highest activity at a pH around 7.",
+     "score": 0.75
+    },
+    {
+     "source": "S2",
+     "text": "Activity dropped by more than half at pH 4 and at pH 10.",
+     "score": 0.25
+    }
+   ],
+   "numbers": [
+    "7"
+   ],
+   "best_score": 0.75,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [],
+   "quotes_not_in_source": [],
+   "label": "supported"
+  }
+ ],
+ "reference_issues": {
+  "never_cited": [],
+  "not_in_list": [],
+  "no_reference_list": false
+ },
+ "cant_check": [],
+ "unused_sources": [],
+ "counts": {
+  "claims": 5,
+  "cited": 5,
+  "needs_citation": 0,
+  "labels": {
+   "supported": 2,
+   "number mismatch": 1,
+   "wrong source": 1,
+   "overstated": 1
+  },
+  "problems": 3
+ },
+ "verdicts": [
+  "supported",
+  "weak",
+  "overstated",
+  "number mismatch",
+  "misquote",
+  "unsupported",
+  "wrong source",
+  "needs citation",
+  "can't check"
+ ]
+}

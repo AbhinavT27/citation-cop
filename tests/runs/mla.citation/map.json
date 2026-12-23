@@ -1,0 +1,324 @@
+{
+ "style": "author-page",
+ "paragraphs": 1,
+ "sentences": 5,
+ "draft_text": "Screens, Sleep, and School\nEnglish 102, Ms. Example\n\nTeen phone habits are a bigger sleep problem than most parents think. According to Reyes, 37% of teens use a phone in bed for over an hour on school nights (Reyes 90). Studies show that teens who sleep less always do worse in school. Okafor and Lindqvist found that the gap in GPA remained \"even after controlling for students' part-time jobs\" (Okafor and Lindqvist 35). Screen limits help students fall asleep faster (Reyes 92; Nguyen 14).",
+ "has_reference_list": true,
+ "reference_heading_found": true,
+ "references": [
+  {
+   "raw": "Okafor, Tunde, and Mia Lindqvist. \"Sleep Duration and Grade Point Average in First-Year University Students.\" Journal of Imaginary Campus Health, vol. 14, no. 2, 2022, pp. 33-47.",
+   "number": null,
+   "authors": [
+    "Okafor",
+    "Lindqvist"
+   ],
+   "year": "2022",
+   "id": "R1",
+   "label": "Okafor & Lindqvist 2022",
+   "cited": true,
+   "source": "S2"
+  },
+  {
+   "raw": "Reyes, Dana. \"Phones in Bed: Screen Time before Sleep among Teens.\" Fictional Review of Adolescent Habits, vol. 6, no. 3, 2021, pp. 88-101.",
+   "number": null,
+   "authors": [
+    "Reyes"
+   ],
+   "year": "2021",
+   "id": "R2",
+   "label": "Reyes 2021",
+   "cited": true,
+   "source": "S3"
+  }
+ ],
+ "sources": [
+  {
+   "file": "marsh-bello-teo-2023.txt",
+   "authors": [
+    "Marsh",
+    "Bello",
+    "Teo"
+   ],
+   "year": "2023",
+   "number": null,
+   "text": "Source: Marsh, L., Bello, K., & Teo, S. (2023). Later school start times and attendance: A two-district comparison. Made-Up Journal of School Schedules, 11(2), 55-70. [MADE-UP SOURCE FOR THE CITATION COP DEMO. The authors and the journal do not exist.]\n\nWe compared two neighboring school districts over three school years. In the district that moved its high school start time from 7:30 to 8:30, first-period attendance rose by 6 percentage points, while attendance in the comparison district did not change. Tardiness to first period also fell.\n\nWe did not collect grades or test scores, so the effect of later start times on achievement remains unknown. Students in the later-start district reported feeling less sleepy in morning classes.",
+   "words": 77,
+   "excerpt_only": false,
+   "numbers": [
+    2.0,
+    3.0,
+    6.0,
+    7.0,
+    8.0,
+    30.0
+   ],
+   "id": "S1",
+   "label": "Marsh et al. 2023"
+  },
+  {
+   "file": "okafor-lindqvist-2022.txt",
+   "authors": [
+    "Okafor",
+    "Lindqvist"
+   ],
+   "year": "2022",
+   "number": null,
+   "text": "Source: Okafor, T., & Lindqvist, M. (2022). Sleep duration and grade point average in first-year university students. Journal of Imaginary Campus Health, 14(2), 33-47. [MADE-UP SOURCE FOR THE CITATION COP DEMO. The authors and the journal do not exist.]\n\nAbstract. We surveyed 412 first-year students at two public universities about their usual sleep on weeknights and matched their answers to registrar records of first-semester grade point average (GPA). Students who reported sleeping fewer than six hours a night had an average GPA 0.4 points lower than students who slept seven hours or more. The gap remained after adjusting for hours of part-time work and for high school GPA.\n\nDiscussion. Shorter sleep was associated with lower GPA in this sample. Because the design is cross-sectional and sleep was self-reported, these results cannot establish that short sleep causes lower grades; students who struggle in class may also lose sleep from stress. Longer studies that track sleep with wearable devices are needed before schools treat sleep as a cause of academic outcomes.",
+   "words": 130,
+   "excerpt_only": false,
+   "numbers": [
+    0.4,
+    2.0,
+    6.0,
+    7.0,
+    412.0
+   ],
+   "id": "S2",
+   "label": "Okafor & Lindqvist 2022"
+  },
+  {
+   "file": "reyes-2021.txt",
+   "authors": [
+    "Reyes"
+   ],
+   "year": "2021",
+   "number": null,
+   "text": "Source: Reyes, D. (2021). Phones in bed: Screen time before sleep among teens. Fictional Review of Adolescent Habits, 6(3), 88-101. [MADE-UP SOURCE FOR THE CITATION COP DEMO. The author and the journal do not exist.]\n\nResults. Of the 1,150 students aged 13 to 18 who completed the diary study, 37% reported using a phone in bed for more than an hour on a typical school night, and 71% reported using it for at least a few minutes. Older students were more likely than younger students to report long phone use in bed.\n\nIn a two-week follow-up, participants who stopped using screens at least 30 minutes before bed reported falling asleep faster, by about 12 minutes on average, than participants who did not change their habits. Because participants chose whether to change their habits, the follow-up may overstate the benefit.",
+   "words": 104,
+   "excerpt_only": false,
+   "numbers": [
+    2.0,
+    12.0,
+    13.0,
+    18.0,
+    30.0,
+    37.0,
+    71.0,
+    1150.0
+   ],
+   "id": "S3",
+   "label": "Reyes 2021"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "loc": "¶1 s2",
+   "paragraph": 1,
+   "sentence": 2,
+   "text": "According to Reyes, 37% of teens use a phone in bed for over an hour on school nights (Reyes 90).",
+   "claim": "According to Reyes, 37% of teens use a phone in bed for over an hour on school nights.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "(Reyes 90)",
+     "style": "author-page",
+     "authors": [
+      "Reyes"
+     ],
+     "year": null,
+     "page": "90",
+     "number": null,
+     "reference": "R2",
+     "source": "S3",
+     "label": "Reyes 2021"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [],
+   "passages": [
+    {
+     "source": "S3",
+     "text": "Of the 1,150 students aged 13 to 18 who completed the diary study, 37% reported using a phone in bed for more than an hour on a typical school night, and 71% reported using it for at least a few minutes.",
+     "score": 1.0
+    },
+    {
+     "source": "S3",
+     "text": "Older students were more likely than younger students to report long phone use in bed.",
+     "score": 0.38
+    }
+   ],
+   "numbers": [
+    "37%"
+   ],
+   "best_score": 1.0,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [
+    "likely"
+   ],
+   "quotes_not_in_source": [],
+   "label": "supported"
+  },
+  {
+   "id": "C2",
+   "loc": "¶1 s3",
+   "paragraph": 1,
+   "sentence": 3,
+   "text": "Studies show that teens who sleep less always do worse in school.",
+   "claim": "Studies show that teens who sleep less always do worse in school.",
+   "kind": "uncited",
+   "citations": [],
+   "inherited_from": null,
+   "label": "needs citation",
+   "flags": [
+    "no citation, and it says 'studies show'"
+   ],
+   "passages": [],
+   "numbers": []
+  },
+  {
+   "id": "C3",
+   "loc": "¶1 s4",
+   "paragraph": 1,
+   "sentence": 4,
+   "text": "Okafor and Lindqvist found that the gap in GPA remained \"even after controlling for students' part-time jobs\" (Okafor and Lindqvist 35).",
+   "claim": "Okafor and Lindqvist found that the gap in GPA remained \"even after controlling for students' part-time jobs\".",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "(Okafor and Lindqvist 35)",
+     "style": "author-page",
+     "authors": [
+      "Okafor",
+      "Lindqvist"
+     ],
+     "year": null,
+     "page": "35",
+     "number": null,
+     "reference": "R1",
+     "source": "S2",
+     "label": "Okafor & Lindqvist 2022"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [
+    "quoted words not found in the source"
+   ],
+   "passages": [
+    {
+     "source": "S2",
+     "text": "Students who reported sleeping fewer than six hours a night had an average GPA 0.4 points lower than students who slept seven hours or more. The gap remained after adjusting for hours of part-time work and for high school GPA.",
+     "score": 0.77
+    },
+    {
+     "source": "S2",
+     "text": "We surveyed 412 first-year students at two public universities about their usual sleep on weeknights and matched their answers to registrar records of first-semester grade point average (GPA).",
+     "score": 0.25
+    }
+   ],
+   "numbers": [],
+   "best_score": 0.77,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [],
+   "quotes_not_in_source": [
+    "even after controlling for students' part-time jobs"
+   ],
+   "label": "misquote"
+  },
+  {
+   "id": "C4",
+   "loc": "¶1 s5",
+   "paragraph": 1,
+   "sentence": 5,
+   "text": "Screen limits help students fall asleep faster (Reyes 92; Nguyen 14).",
+   "claim": "Screen limits help students fall asleep faster.",
+   "kind": "cited",
+   "citations": [
+    {
+     "marker": "(Reyes 92; Nguyen 14)",
+     "style": "author-page",
+     "authors": [
+      "Reyes"
+     ],
+     "year": null,
+     "page": "92",
+     "number": null,
+     "reference": "R2",
+     "source": "S3",
+     "label": "Reyes 2021"
+    },
+    {
+     "marker": "(Reyes 92; Nguyen 14)",
+     "style": "author-page",
+     "authors": [
+      "Nguyen"
+     ],
+     "year": null,
+     "page": "14",
+     "number": null,
+     "reference": null,
+     "source": null,
+     "label": "Nguyen"
+    }
+   ],
+   "inherited_from": null,
+   "flags": [],
+   "passages": [
+    {
+     "source": "S3",
+     "text": "In a two-week follow-up, participants who stopped using screens at least 30 minutes before bed reported falling asleep faster, by about 12 minutes on average, than participants who did not change their habits.",
+     "score": 0.77
+    },
+    {
+     "source": "S3",
+     "text": "Older students were more likely than younger students to report long phone use in bed.",
+     "score": 0.14
+    }
+   ],
+   "numbers": [],
+   "best_score": 0.77,
+   "numbers_missing": [],
+   "better_source": null,
+   "strong_words": [],
+   "hedges_in_source": [
+    "likely"
+   ],
+   "quotes_not_in_source": [],
+   "label": "supported"
+  }
+ ],
+ "reference_issues": {
+  "never_cited": [],
+  "not_in_list": [
+   {
+    "citation": "Nguyen",
+    "marker": "(Reyes 92; Nguyen 14)",
+    "close_match": null
+   }
+  ],
+  "no_reference_list": false
+ },
+ "cant_check": [
+  "Nguyen"
+ ],
+ "unused_sources": [
+  "Marsh et al. 2023"
+ ],
+ "counts": {
+  "claims": 4,
+  "cited": 3,
+  "needs_citation": 1,
+  "labels": {
+   "supported": 2,
+   "needs citation": 1,
+   "misquote": 1
+  },
+  "problems": 2
+ },
+ "verdicts": [
+  "supported",
+  "weak",
+  "overstated",
+  "number mismatch",
+  "misquote",
+  "unsupported",
+  "wrong source",
+  "needs citation",
+  "can't check"
+ ]
+}
